@@ -1,8 +1,49 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@theme {
+  --color-evening-sea-50: #b8ffeb;
+  --color-evening-sea-100: #14f7d0;
+  --color-evening-sea-200: #0fd3b1;
+  --color-evening-sea-300: #05b295;
+  --color-evening-sea-400: #009178;
+  --color-evening-sea-500: #024f41;
+  --color-evening-sea-600: #003729;
+  --color-evening-sea-700: #00251a;
+  --color-evening-sea-800: #001e14;
+  --color-evening-sea-900: #00130c;
+  --color-evening-sea-950: #000704;
+
+  --color-lavender-pink-50: #fcf7fa;
+  --color-lavender-pink-100: #f2e1eb;
+  --color-lavender-pink-200: #fbd7eb;
+  --color-lavender-pink-300: #ffc6e8;
+  --color-lavender-pink-400: #fface1;
+  --color-lavender-pink-500: #ff93d3;
+  --color-lavender-pink-600: #ff72c0;
+  --color-lavender-pink-700: #ee59a4;
+  --color-lavender-pink-800: #c74084;
+  --color-lavender-pink-900: #9a2560;
+  --color-lavender-pink-950: #79194a;
+
+  --color-primary: #024f41;
+  --color-accent: oklch(38.23% 0.071 175.36);
+  --color-foreground: oklch(95.45% 0.0158 341.4);
+
+  --font-sans: "Onest", system-ui, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
 /* @layer utilities {
   .animate-fade-in {
     @apply animate__animated animate__fadeIn;
   }
 } */
+
+@layer base {
+  body {
+    @apply bg-primary text-foreground;
+  }
+}
