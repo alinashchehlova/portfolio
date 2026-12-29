@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* @layer utilities {
+  .animate-fade-in {
+    @apply animate__animated animate__fadeIn;
+  }
+} */
