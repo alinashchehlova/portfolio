@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { resend } from "../src/lib/resend.ts";
-import { NewsletterSchema } from "../src/schema/newsletter.ts";
+import { resend } from "../src/lib/resend.js";
+import { NewsletterSchema } from "../src/schema/newsletter.js";
 
 export async function POST(request: Request) {
   try {
