@@ -17,8 +17,8 @@ export const Form = () => {
     formState: { errors, isValid, isSubmitting },
   } = useForm<NewsletterForm>({
     resolver: zodResolver(NewsletterSchema),
-    mode: "onChange",
-    reValidateMode: "onBlur",
+    mode: "onBlur",
+    reValidateMode: "onChange",
   });
 
   const subscribe = async (data: NewsletterForm) => {
