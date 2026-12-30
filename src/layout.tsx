@@ -3,8 +3,7 @@ import { Header } from "./components/header";
 import { Footer } from "./components/footer";
 import { Toast as BaseToast } from "@base-ui/react";
 import Toast from "./components/toast";
-
-export const toast = BaseToast.createToastManager();
+import { toast } from "./toast";
 
 export function Component() {
   return (

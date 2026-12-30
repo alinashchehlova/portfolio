@@ -1,11 +1,6 @@
 import { z } from "zod";
 import { resend } from "@/lib/resend";
-
-export const NewsletterSchema = z.object({
-  email: z.email(),
-});
-
-export type NewsletterForm = z.infer<typeof NewsletterSchema>;
+import { NewsletterSchema } from "@/schema/newsletter";
 
 export async function POST(request: Request) {
   try {

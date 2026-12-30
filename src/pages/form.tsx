@@ -2,16 +2,10 @@ import { Form as Baseform, Button, Field, Input } from "@base-ui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FaCaretRight } from "react-icons/fa";
 import { useForm } from "react-hook-form";
+import { NewsletterSchema, type NewsletterForm } from "@/schema/newsletter";
+import { toast } from "@/toast";
 import { useState } from "react";
-import * as z from "zod";
 import cn from "cnfast";
-import { toast } from "@/layout";
-
-const NewsletterSchema = z.object({
-  email: z.email("Enter a valid email"),
-});
-
-type NewsletterForm = z.infer<typeof NewsletterSchema>;
 
 export const Form = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -38,11 +32,10 @@ export const Form = () => {
         body: JSON.stringify(data),
       });
 
-
       const result = await res.json();
 
       if (!result.ok) throw new Error(result.error);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.log(err);
       toast.add({
         description: "An unexpected error occured. Please try again later",
