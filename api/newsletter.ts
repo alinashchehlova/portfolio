@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { resend } from "@/lib/resend";
+import { resend } from "../src/lib/resend";
 import { NewsletterSchema } from "@/schema/newsletter";
 
 export async function POST(request: Request) {
