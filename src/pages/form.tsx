@@ -35,9 +35,16 @@ export const Form = () => {
       const result = await res.json();
 
       if (!result.ok) throw new Error(result.error);
+      toast.add({
+        title: "Subscription Successful",
+        description: "You have been subscribed to the newsletter.",
+        type: "success",
+        timeout: 1500,
+      });
     } catch (err: unknown) {
       console.log(err);
       toast.add({
+        title: "Subscription Failed",
         description: "An unexpected error occured. Please try again later",
         type: "error",
         timeout: 1500,
