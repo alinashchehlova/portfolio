@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     const { data, error } = await resend.contacts.create({
       email: body.email,
       unsubscribed: false,
-      segments: [{ id: import.meta.env.VITE_RESEND_NEWSLETTER_SEGMENT_ID! }],
+      segments: [{ id: process.env.NEWSLETTER_SEGMENT_ID! }],
     });
 
     if (error) {
