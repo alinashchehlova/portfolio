@@ -44,7 +44,7 @@
 
 @layer base {
   body {
-    @apply bg-primary text-foreground;
+    @apply relative bg-primary text-foreground;
   }
 
   #root {

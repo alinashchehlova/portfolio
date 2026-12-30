@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import * as z from "zod";
 import cn from "cnfast";
+import { toast } from "@/layout";
 
 const NewsletterSchema = z.object({
   email: z.email("Enter a valid email"),
@@ -37,11 +38,17 @@ export const Form = () => {
         body: JSON.stringify(data),
       });
 
+
       const result = await res.json();
 
       if (!result.ok) throw new Error(result.error);
     } catch (err: any) {
-      throw new Error(err);
+      console.log(err);
+      toast.add({
+        description: "An unexpected error occured. Please try again later",
+        type: "error",
+        timeout: 1500,
+      });
     } finally {
       setIsLoading(false);
     }
