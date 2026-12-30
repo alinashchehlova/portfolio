@@ -11,7 +11,14 @@ export const Header = () => {
         <nav>
           <ul></ul>
         </nav>
-        <Link to="#" className="px-10 py-3 bg-accent text-primary inline-block rounded shadow">Book a Call</Link>
+        <Link
+          target="_blank"
+          rel="noopener noreferrer"
+          to="https://calendly.com/alina-shchehlova-adm"
+          className="px-10 py-3 bg-accent text-primary inline-block rounded shadow"
+        >
+          Book a Call
+        </Link>
       </div>
     </header>
   );
