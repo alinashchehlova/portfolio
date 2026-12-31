@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { resend } from "@/lib/resend";
-import { NewsletterSchema } from "@/schema/newsletter";
+import { resend } from "../src/lib/resend.js";
+import { NewsletterSchema } from "../src/schema/newsletter.js";
 
 export async function POST(request: Request) {
   try {
@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     const { data, error } = await resend.contacts.create({
       email: body.email,
       unsubscribed: false,
-      segments: [{ id: import.meta.env.VITE_RESEND_NEWSLETTER_SEGMENT_ID }],
+      segments: [{ id: process.env.NEWSLETTER_SEGMENT_ID! }],
     });
 
     if (error) {
