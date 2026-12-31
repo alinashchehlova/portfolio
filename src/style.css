@@ -42,6 +42,14 @@
   }
 } */
 
+@utility container {
+  @apply mx-auto;
+
+  @media (width >= theme(--breakpoint-lg)) {
+    @apply max-w-5xl;
+  }
+}
+
 @layer base {
   body {
     @apply relative bg-primary text-foreground;
